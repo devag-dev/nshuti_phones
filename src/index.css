@@ -1,38 +1,42 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Arial", sans-serif;
+  --font-sans: "DM Sans", "Arial", sans-serif;
   --color-brand-50: #eff6ff;
   --color-brand-100: #dbeafe;
   --color-brand-600: #2563eb;
   --color-brand-700: #1d4ed8;
   --color-brand-900: #172554;
-  --color-sun: #facc15;
+  --color-sun: #dbeafe;
   --color-ink: #0f172a;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; background: #ffffff; }
 body {
-  font-family: var(--font-sans);
-  color: var(--color-ink);
-  background: #ffffff;
+  margin: 0; font-family: var(--font-sans); color: #14213d;
+  background: #fff; -webkit-font-smoothing: antialiased;
 }
+h1,h2,h3 { font-family: var(--font-display); letter-spacing: -.035em; }
+a,button,input,textarea { -webkit-tap-highlight-color: transparent; }
+a { transition: color .18s ease, background-color .18s ease, transform .18s ease; }
+button { transition: all .18s ease; }
+:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+::selection { background: #bfdbfe; color: #172554; }
 
-h1, h2, h3 {
-  font-family: var(--font-display);
-  letter-spacing: -0.02em;
-}
-
-:focus-visible {
-  outline: 3px solid var(--color-sun);
-  outline-offset: 2px;
-}
-
+header { box-shadow: 0 4px 24px rgba(15,23,42,.035); }
+main { min-height: 65vh; }
+article { box-shadow: 0 8px 28px rgba(15,23,42,.045); transition: transform .2s ease, box-shadow .2s ease; }
+article:hover { transform: translateY(-4px); box-shadow: 0 18px 42px rgba(15,23,42,.11); }
+article img { transition: transform .35s ease; }
+article:hover img { transform: scale(1.035); }
+input, textarea { background: #fff; }
+iframe { box-shadow: 0 12px 36px rgba(15,23,42,.08); }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  * { transition: none !important; animation: none !important; }
+ html { scroll-behavior: auto; }
+ *,*::before,*::after { transition: none !important; animation: none !important; }
 }
+
+/* Premium white-and-blue shop styling */
+:root { --color-brand-600: #1674f5; --color-brand-700: #0758d8; --color-brand-900: #071d49; }

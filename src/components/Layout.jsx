@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { Menu, X, Phone, MapPin, Clock, MessageCircle, Zap } from 'lucide-react'
+import { Menu, X, Phone, MapPin, Clock, MessageCircle, Zap, ShoppingCart, Trash2 } from 'lucide-react'
 import { shop, whatsappLink, telLink } from '../data/shop'
 
 const links = [
@@ -11,11 +11,13 @@ const links = [
   { to: '/contact', label: 'Contact' },
 ]
 
-function Navbar() {
+function Navbar({ cartCount, onOpenCart }) {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
 
-  useEffect(() => {setOpen(false)}, [pathname])
+  useEffect(() => {
+    setOpen(false)
+  }, [pathname])
 
   const linkClass = ({ isActive }) =>
     `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
@@ -45,6 +47,11 @@ function Navbar() {
             <Phone className="h-4 w-4" aria-hidden="true" /> {shop.phoneDisplay}
           </a>
         </nav>
+
+        <button type="button" onClick={onOpenCart} aria-label={`Open cart with ${cartCount} items`} className="relative mr-2 rounded-lg p-2 text-brand-700 hover:bg-brand-50">
+          <ShoppingCart className="h-5 w-5" />
+          {cartCount > 0 && <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-brand-700 px-1 text-[10px] font-extrabold text-white">{cartCount}</span>}
+        </button>
 
         <button
           className="rounded-lg p-2 text-brand-700 hover:bg-brand-50 md:hidden"
@@ -105,6 +112,21 @@ function Footer() {
   )
 }
 
+function CartDialog({ cart, setCart, onClose }) {
+  const message = `Hello ${shop.name}, I would like to enquire about these products: ${cart.map((p) => p.name).join(', ')}. Please confirm current prices and availability.`
+  return (
+    <div className="fixed inset-0 z-[110] flex items-end justify-center bg-slate-950/60 p-0 backdrop-blur-sm sm:items-center sm:p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }}>
+      <section role="dialog" aria-modal="true" aria-labelledby="cart-title" className="w-full max-w-lg rounded-t-3xl bg-white p-6 shadow-2xl sm:rounded-3xl">
+        <div className="flex items-center justify-between"><div><p className="text-xs font-bold uppercase tracking-wider text-brand-600">Your selection</p><h2 id="cart-title" className="mt-1 text-2xl font-extrabold text-slate-950">Cart ({cart.length})</h2></div><button type="button" onClick={onClose} aria-label="Close cart" className="grid h-10 w-10 place-items-center rounded-full bg-slate-100 text-slate-700 hover:bg-blue-50"><X className="h-5 w-5" /></button></div>
+        {cart.length ? <>
+          <ul className="mt-5 max-h-64 space-y-3 overflow-y-auto">{cart.map((item) => <li key={item.id} className="flex items-center gap-3 rounded-2xl border border-blue-100 p-3"><img src={item.image || '/images/phone-everyday.svg'} alt="" className="h-14 w-14 rounded-xl bg-blue-50 object-contain p-1" /><div className="min-w-0 flex-1"><p className="font-bold text-slate-900">{item.name}</p><p className="text-xs text-slate-500">Ask the shop for price and availability</p></div><button type="button" onClick={() => setCart((current) => current.filter((p) => p.id !== item.id))} aria-label={`Remove ${item.name}`} className="rounded-lg p-2 text-slate-400 hover:bg-red-50 hover:text-red-600"><Trash2 className="h-4 w-4" /></button></li>)}</ul>
+          <a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-emerald-500 px-5 py-3.5 font-bold text-white hover:bg-emerald-600"><MessageCircle className="h-5 w-5" /> Enquire about selection on WhatsApp</a>
+        </> : <div className="mt-5 rounded-2xl bg-blue-50 p-5 text-center"><ShoppingCart className="mx-auto h-8 w-8 text-brand-600" /><p className="mt-2 font-bold text-slate-800">Your cart is empty</p><p className="mt-1 text-sm text-slate-600">Add a product to view its details and ask the shop about it.</p></div>}
+      </section>
+    </div>
+  )
+}
+
 function FloatingWhatsApp() {
   return (
     <a
@@ -122,15 +144,20 @@ function FloatingWhatsApp() {
 
 export default function Layout() {
   const { pathname } = useLocation()
-  useEffect(() =>{ window.scrollTo(0, 0)}, [pathname])
+  const [cart, setCart] = useState([])
+  const [cartOpen, setCartOpen] = useState(false)
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
 
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-sun focus:px-3 focus:py-2">
         Skip to content
       </a>
-      <Navbar />
-      <main id="main"><Outlet /></main>
+      <Navbar cartCount={cart.length} onOpenCart={() => setCartOpen(true)} />
+      <main id="main"><Outlet context={{ cart, setCart }} /></main>
+      {cartOpen && <CartDialog cart={cart} setCart={setCart} onClose={() => setCartOpen(false)} />}
       <Footer />
       <FloatingWhatsApp />
     </>

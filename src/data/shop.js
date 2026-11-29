@@ -1,7 +1,7 @@
 // ✏️ EDIT THIS FILE to change shop details everywhere on the site.
 
 export const shop = {
-  name: 'Nshuti Phones',
+  name: 'NSHUTI TECH HUB',
   tagline: 'Buy Smart... Buy with Confidence!',
   slogan: 'Smart Choices... Better Life!',
   description:

@@ -14,5 +14,5 @@ const app = (
 )
 
 // Pre-rendered pages are "hydrated"; in dev mode the page starts empty.
-if (root.hasChildNodes() )hydrateRoot(root ,app)
+if (root.firstElementChild) hydrateRoot(root, app)
 else createRoot(root).render(app)
