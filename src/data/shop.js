@@ -1,3 +1,4 @@
+
 // ✏️ EDIT THIS FILE to change shop details everywhere on the site.
 
 export const shop = {
@@ -9,20 +10,27 @@ export const shop = {
 
   // Phone as customers dial it locally:
   phoneDisplay: '0780 759 489',
+
   // Phone in international format with NO plus sign and NO spaces.
-  // ⚠️ 250 = Rwanda. If your shop is in another country, change this code.
   phoneInternational: '250780759489',
 
   address: 'TSB F1 008, First Floor, Opposite SP Station, Mugane',
-  // ⚠️ Add your town/city here to help Google Maps and SEO, e.g. 'Kigali'
+
+  // Add your town/city here when ready.
   city: '',
-  // ⚠️ Placeholder hours: change to your real opening hours.
+
+  // Opening hours: Every day, including Sunday.
   hours: [
-    { days: 'Monday to Saturday', time: '8:00 am to 7:00 pm' },
-    { days: 'Sunday', time: '10:00 am to 5:00 pm' },
+    { days: 'Monday', time: '8:00 am to 11:00 pm' },
+    { days: 'Tuesday', time: '8:00 am to 11:00 pm' },
+    { days: 'Wednesday', time: '8:00 am to 11:00 pm' },
+    { days: 'Thursday', time: '8:00 am to 11:00 pm' },
+    { days: 'Friday', time: '8:00 am to 11:00 pm' },
+    { days: 'Saturday', time: '8:00 am to 11:00 pm' },
+    { days: 'Sunday', time: '8:00 am to 11:00 pm' },
   ],
 
-  // ⚠️ Replace after you deploy, with your real address (no trailing slash).
+  // Website address:
   siteUrl: 'https://nshuti-phones.pages.dev',
 
   highlights: [
