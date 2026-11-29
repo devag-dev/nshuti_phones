@@ -32,7 +32,7 @@ export const products = [
   {
     id: 3, name: 'Samsung Galaxy S24', category: 'phones', brand: 'Samsung',
     description: 'Bright AMOLED screen and a fast, smooth Android experience.',
-    image: 'https://smartport.de/cdn/shop/files/855-167045a1c-f27b-48ea-ac96-ab4f44603c1bpngpng-479.png?v=1744136139&width=1214', featured: true,
+    image: 'https://www.cd1.at/image/cache/catalog/10830/product_944427_0194926001715757884_original-1000x1000.jpg', featured: true,
     specs: ['6.2-inch Dynamic AMOLED 2X display', 'Galaxy S24 series performance', '50MP main + 12MP ultra-wide + 10MP telephoto cameras', '128GB or 256GB storage options']
   },
   {
