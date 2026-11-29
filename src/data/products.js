@@ -32,7 +32,7 @@ export const products = [
   {
     id: 3, name: 'Samsung Galaxy S24', category: 'phones', brand: 'Samsung',
     description: 'Bright AMOLED screen and a fast, smooth Android experience.',
-    image: 'https://www.cd1.at/image/cache/catalog/10830/product_944427_0194926001715757884_original-1000x1000.jpg', featured: true,
+    image: 'https://www.google.com/imgres?q=samsung%20galaxy%20s24&imgurl=https%3A%2F%2Fimages.samsung.com%2Fis%2Fimage%2Fsamsung%2Fp6pim%2Fae%2F2401%2Fgallery%2Fae-galaxy-s24-sm-s921bzkcmea-539263617%3F%24720_576_JPG%24&imgrefurl=https%3A%2F%2Fwww.samsung.com%2Fae%2Fbusiness%2Fsmartphones%2Fgalaxy-s%2Fgalaxy-s24-onyx-black-256gb-sm-s921bzkcmea%2Fbuy%2F&docid=1Vv2agkrkiG5OM&tbnid=xo_1CKwKmpAEHM&vet=12ahUKEwjzsa66pK2YAxVf9bsIHWHoKtMQnPAOegQILhAA..i&w=720&h=576&hcb=2&ved=2ahUKEwjzsa66pK2YAxVf9bsIHWHoKtMQnPAOegQILhAA', featured: true,
     specs: ['6.2-inch Dynamic AMOLED 2X display', 'Galaxy S24 series performance', '50MP main + 12MP ultra-wide + 10MP telephoto cameras', '128GB or 256GB storage options']
   },
   {
