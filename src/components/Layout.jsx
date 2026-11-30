@@ -88,8 +88,8 @@ const developers = [
   {
     name: 'Mugenga Arcade',
     role: 'Main developer',
-    phone: '0791 659 855',
-    tel: 'tel:+250791659855',
+    phone: '0792 659 855',
+    tel: 'tel:+250792659855',
     image: '/images/developer-mugenga-arcade.jpg',
   },
   {
