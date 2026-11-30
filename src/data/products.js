@@ -144,8 +144,17 @@ export const products = [
     name: 'iPhone 11',
     category: 'phones',
     brand: 'Apple',
-    description: 'Dual-camera iPhone with Liquid Retina display.',
-    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/IPhone%2011%20Product%20Red%20128g.jpg'
+    description: 'In stock in white, green, blue and red — 64GB and 256GB. Genuine units, tested and ready to use.',
+    image: '/images/iphone-11-12-13-colors.jpg',
+    newArrival: true,
+    specs: [
+      '6.1-inch Liquid Retina HD display',
+      'A13 Bionic chip with Face ID',
+      'Dual 12MP wide + ultra-wide rear cameras',
+      '64GB, 128GB or 256GB storage',
+      'Colours in the shop: white, green, blue and red',
+      'iCloud unlocked, battery and camera checked on every unit'
+    ]
   },
   {
     id: 16,
@@ -153,23 +162,47 @@ export const products = [
     category: 'phones',
     brand: 'Apple',
     description: 'OLED display, A14 Bionic chip and 5G connectivity.',
-    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Iphone-12-product--red.png'
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Iphone-12-product--red.png',
+    specs: [
+      '6.1-inch Super Retina XDR OLED display',
+      'A14 Bionic chip with 5G',
+      'Dual 12MP wide + ultra-wide cameras',
+      '64GB, 128GB or 256GB storage',
+      'Ceramic Shield front, MagSafe charging'
+    ]
   },
   {
     id: 17,
     name: 'iPhone 13',
     category: 'phones',
     brand: 'Apple',
-    description: 'Advanced dual camera system and A15 Bionic chip.',
-    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/IPhone%2013.jpg'
+    description: 'Advanced dual camera system and A15 Bionic chip. 128GB units available in red, blue and white.',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/IPhone%2013.jpg',
+    specs: [
+      '6.1-inch Super Retina XDR OLED display',
+      'A15 Bionic chip',
+      'Dual 12MP cameras with sensor-shift stabilisation',
+      '128GB or 256GB storage',
+      'Battery health and parts checked before sale'
+    ]
   },
   {
     id: 18,
-    name: 'iPhone 17',
+    name: 'iPhone 17 Pro',
     category: 'phones',
     brand: 'Apple',
-    description: 'Apple iPhone 17 smartphone.',
-    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/IPhone%2017%20%28Mist%20Blue%29%20-%201.jpg'
+    description: 'The latest Pro iPhone, in stock in silver, deep blue and cosmic orange.',
+    image: '/images/iphone-17-pro-colors.jpg',
+    featured: true,
+    newArrival: true,
+    specs: [
+      '6.3-inch Super Retina XDR display with ProMotion',
+      'A19 Pro chip',
+      '48MP Pro Fusion camera system with 8x optical-quality zoom',
+      'Aluminium unibody with Ceramic Shield front',
+      '256GB, 512GB or 1TB storage',
+      'Sealed box with warranty'
+    ]
   },
   {
     id: 19,
@@ -214,5 +247,78 @@ export const products = [
     brand: 'Google',
     description: 'Google Pixel with an advanced camera and smooth performance.',
     image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Google%20Pixel%207A.jpg'
+  },
+
+  // LAPTOPS AND AUDIO IN STOCK NOW
+  {
+    id: 24,
+    name: 'Lenovo ThinkPad Business Laptop',
+    category: 'laptops',
+    brand: 'Lenovo',
+    description: 'Grade-A ThinkPads with the keyboard and build quality business users ask for.',
+    image: '/images/lenovo-thinkpad-laptops.jpg',
+    featured: true,
+    newArrival: true,
+    specs: [
+      '14-inch Full HD anti-glare display',
+      'Intel Core i5 or i7 processor',
+      '8GB–16GB RAM and 256GB–512GB SSD',
+      'Spill-resistant ThinkPad keyboard and TrackPoint',
+      'Windows 11 Pro installed and updated',
+      'Grade-A units, fully tested with charger included'
+    ]
+  },
+  {
+    id: 25,
+    name: 'HP EliteBook 840',
+    category: 'laptops',
+    brand: 'HP',
+    description: 'Slim silver EliteBooks — light enough for daily carrying, strong enough for office work.',
+    image: '/images/hp-elitebook-laptops.jpg',
+    newArrival: true,
+    specs: [
+      '14-inch Full HD display',
+      'Intel Core i5 or i7 processor',
+      '8GB–16GB RAM and 256GB–512GB SSD',
+      'Aluminium body with Bang & Olufsen audio',
+      'Windows 11 Pro installed and updated',
+      'Grade-A units, fully tested with charger included'
+    ]
+  },
+  {
+    id: 26,
+    name: 'HP Pavilion 15',
+    category: 'laptops',
+    brand: 'HP',
+    description: 'Brand new, sealed in box — a silver 15-inch laptop for school, office and home.',
+    image: '/images/hp-pavilion-laptop.jpg',
+    featured: true,
+    newArrival: true,
+    specs: [
+      '15.6-inch Full HD display',
+      'Intel Core i3 / i5 or AMD Ryzen 5',
+      '8GB–16GB RAM and 256GB–512GB SSD',
+      'Silver finish with full keyboard and number pad',
+      'Windows 11 pre-installed',
+      'Brand new in the sealed box with warranty'
+    ]
+  },
+  {
+    id: 27,
+    name: 'JBL Flip 6 & Onyx Studio 8',
+    category: 'speakers',
+    brand: 'JBL',
+    description: 'Original JBL sound in stock now — the Flip 6 for going out, the Onyx Studio 8 for the house.',
+    image: '/images/jbl-flip6-onyx-studio8.jpg',
+    featured: true,
+    newArrival: true,
+    specs: [
+      'Flip 6: IP67 waterproof and dustproof, up to 12 hours playtime',
+      'Flip 6: Bluetooth 5.1 with PartyBoost to link speakers',
+      'Onyx Studio 8: 50W of room-filling sound with carry handle',
+      'Onyx Studio 8: up to 8 hours playtime',
+      'Comes in colours such as black, blue, red and teal',
+      'Original JBL units with a receipt from the shop'
+    ]
   }
 ]

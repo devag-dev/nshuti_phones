@@ -15,6 +15,7 @@ const benefits = [
 
 export default function Home() {
   const featured = products.filter((p) => p.featured).slice(0, 4)
+  const newArrivals = products.filter((p) => p.newArrival).slice(0, 6)
 
   return (
     <>
@@ -46,7 +47,7 @@ export default function Home() {
             <div className="absolute inset-5 rounded-[2.5rem] bg-blue-300/40 blur-2xl" />
             <div className="relative overflow-hidden rounded-[2rem] border border-white/80 bg-white p-3 shadow-2xl shadow-blue-900/15">
               <div className="overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-white via-blue-50 to-sky-100">
-                <img src="https://prolinkgadgets.co.ke/images/hero-mobile-product.png" alt="A selection of real smartphones" className="h-auto w-full object-contain" />
+                <img src="/images/iphone-17-pro-colors.jpg" alt="iPhone 17 Pro in silver, deep blue and cosmic orange at Nshuti Tech Hub" className="aspect-[5/4] w-full rounded-[1.5rem] object-cover object-center" />
               </div>
               <div className="grid grid-cols-2 gap-3 p-3">
                 <div className="rounded-2xl border border-blue-100 bg-white p-4"><p className="text-xs font-bold uppercase tracking-wider text-brand-600">Explore</p><p className="mt-1 font-extrabold text-slate-900">Phones & tech</p></div>
@@ -70,7 +71,12 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pt-14 sm:pt-16">
-        <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-sm font-extrabold uppercase tracking-[.18em] text-brand-600">A closer look</p><h2 className="mt-2 text-3xl font-extrabold text-slate-950 sm:text-4xl">Explore our phones</h2><p className="mt-2 max-w-xl text-slate-600">Browse the selection and contact the shop for availability and current pricing.</p></div><Link to="/products" className="hidden items-center gap-2 rounded-full border border-blue-200 px-5 py-3 font-bold text-brand-700 hover:bg-blue-50 sm:inline-flex">All products <ArrowRight className="h-4 w-4" /></Link></div>
+        <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-sm font-extrabold uppercase tracking-[.18em] text-brand-600">Fresh in the shop</p><h2 className="mt-2 text-3xl font-extrabold text-slate-950 sm:text-4xl">New arrivals</h2><p className="mt-2 max-w-xl text-slate-600">Real photos of what is on our shelves this week — phones, laptops and JBL sound.</p></div><Link to="/products" className="inline-flex items-center gap-2 rounded-full border border-blue-200 px-5 py-3 font-bold text-brand-700 hover:bg-blue-50">See everything <ArrowRight className="h-4 w-4" /></Link></div>
+        <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{newArrivals.map((p) => <ProductCard key={p.id} product={p} />)}</div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pt-14 sm:pt-16">
+        <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-sm font-extrabold uppercase tracking-[.18em] text-brand-600">Popular right now</p><h2 className="mt-2 text-3xl font-extrabold text-slate-950 sm:text-4xl">Featured products</h2><p className="mt-2 max-w-xl text-slate-600">Browse the selection and contact the shop for availability and current pricing.</p></div><Link to="/products" className="hidden items-center gap-2 rounded-full border border-blue-200 px-5 py-3 font-bold text-brand-700 hover:bg-blue-50 sm:inline-flex">All products <ArrowRight className="h-4 w-4" /></Link></div>
         <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{featured.map((p) => <ProductCard key={p.id} product={p} />)}</div>
       </section>
 

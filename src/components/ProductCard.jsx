@@ -21,7 +21,10 @@ export default function ProductCard({ product }) {
   return (
     <>
       <article className="group flex flex-col overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-900/10">
-        <button type="button" onClick={() => setDetailsOpen(true)} aria-label={`View details for ${product.name}`} className="grid h-56 w-full place-items-center overflow-hidden bg-gradient-to-br from-white via-blue-50 to-sky-100 sm:h-60">
+        <button type="button" onClick={() => setDetailsOpen(true)} aria-label={`View details for ${product.name}`} className="relative grid h-56 w-full place-items-center overflow-hidden bg-gradient-to-br from-white via-blue-50 to-sky-100 sm:h-60">
+          {product.newArrival && (
+            <span className="absolute left-3 top-3 z-10 rounded-full bg-emerald-500 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white shadow-sm">In shop now</span>
+          )}
           {product.image ? (
             <img src={product.image} alt={`${product.name} product photo`} loading="lazy" className="h-full w-full object-contain p-3 transition duration-500 group-hover:scale-105" />
           ) : (
@@ -48,6 +51,7 @@ export default function ProductCard({ product }) {
               </div>
               <div className="flex flex-col p-6 sm:p-8">
                 <p className="text-xs font-bold uppercase tracking-[.16em] text-brand-600">{product.brand} · {cat?.label}</p>
+                {product.newArrival && <span className="mt-2 inline-flex w-fit rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">In shop now</span>}
                 <h2 id={`product-title-${product.id}`} className="mt-2 text-2xl font-extrabold text-slate-950 sm:text-3xl">{product.name}</h2>
                 <p className="mt-3 leading-7 text-slate-600">{product.description}</p>
                 <div className="mt-5 rounded-2xl border border-blue-100 bg-blue-50/70 p-4">
