@@ -85,8 +85,20 @@ function Navbar({ cartCount, onOpenCart }) {
 }
 
 const developers = [
-  { name: 'Mugenga Arcade', role: 'Main developer', image: '/images/developer-mugenga-arcade.jpg' },
-  { name: 'Bazatsinda Erneste', role: 'Assistant developer', image: '/images/developer-bazatsinda-erneste.jpg' },
+  {
+    name: 'Mugenga Arcade',
+    role: 'Main developer',
+    phone: '0791 659 855',
+    tel: 'tel:+250791659855',
+    image: '/images/developer-mugenga-arcade.jpg',
+  },
+  {
+    name: 'Bazatsinda Erneste',
+    role: 'Assistant developer',
+    phone: '0782 699 779',
+    tel: 'tel:+250782699779',
+    image: '/images/developer-bazatsinda-erneste.jpg',
+  },
 ]
 
 function Footer() {
@@ -125,6 +137,9 @@ function Footer() {
                 <span className="leading-tight">
                   <span className="block text-sm font-bold text-white">{dev.name}</span>
                   <span className="block text-[11px] text-brand-100/70">{dev.role}</span>
+                  <a href={dev.tel} className="block text-[11px] font-medium text-sun hover:underline">
+                    {dev.phone}
+                  </a>
                 </span>
               </li>
             ))}
