@@ -84,23 +84,6 @@ function Navbar({ cartCount, onOpenCart }) {
   )
 }
 
-const developers = [
-  {
-    name: 'Mugenga Arcade',
-    role: 'Main developer',
-    phone: '0792 659 855',
-    tel: 'tel:+250792659855',
-    image: '/images/developer-mugenga-arcade.jpg',
-  },
-  {
-    name: 'Bazatsinda Erneste',
-    role: 'Assistant developer',
-    phone: '0782 699 779',
-    tel: 'tel:+250782699779',
-    image: '/images/developer-bazatsinda-erneste.jpg',
-  },
-]
-
 function Footer() {
   return (
     <footer className="mt-20 bg-brand-900 text-brand-100">
@@ -121,30 +104,6 @@ function Footer() {
             <li key={l.to}><Link to={l.to} className="hover:underline">{l.label}</Link></li>
           ))}
         </ul>
-      </div>
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-4 px-4 py-5">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-brand-100/50">Built by</p>
-          <ul className="flex flex-wrap items-center gap-x-6 gap-y-4">
-            {developers.map((dev) => (
-              <li key={dev.name} className="flex items-center gap-2.5">
-                <img
-                  src={dev.image}
-                  alt={dev.name}
-                  loading="lazy"
-                  className="h-10 w-10 rounded-full object-cover ring-2 ring-white/20 sm:h-11 sm:w-11"
-                />
-                <span className="leading-tight">
-                  <span className="block text-sm font-bold text-white">{dev.name}</span>
-                  <span className="block text-[11px] text-brand-100/70">{dev.role}</span>
-                  <a href={dev.tel} className="block text-[11px] font-medium text-sun hover:underline">
-                    {dev.phone}
-                  </a>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
       <p className="border-t border-white/10 py-4 text-center text-xs text-brand-100/70">
         © {new Date().getFullYear()} {shop.name}. All rights reserved.
