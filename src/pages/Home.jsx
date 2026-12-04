@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Check, MapPin, Phone, ShieldCheck, Headphones, Truck, BadgeCheck } from 'lucide-react'
 import Icon from '../components/Icon'
+import HeroSlides from '../components/HeroSlides'
 import ProductCard from '../components/ProductCard'
 import Seo from '../components/Seo'
 import { categories, products } from '../data/products'
@@ -20,6 +21,7 @@ export default function Home() {
   return (
     <>
       <Seo path="/" />
+      <HeroSlides />
       <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50 to-sky-100">
         <div className="pointer-events-none absolute -right-24 -top-20 h-96 w-96 rounded-full bg-blue-200/40 blur-3xl" />
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:py-16 md:grid-cols-2 md:items-center md:gap-12 md:py-20">

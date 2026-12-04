@@ -33,6 +33,10 @@ export const shop = {
   // Website address:
   siteUrl: 'https://nshuti-phones.pages.dev',
 
+  // Instagram:
+  instagramHandle: 'nshuti_phones',
+  instagramUrl: 'https://www.instagram.com/nshuti_phones/',
+
   highlights: [
     { title: 'Original products', text: 'Every phone and gadget is genuine.' },
     { title: 'Best prices', text: 'Fair prices you can compare with anyone.' },
@@ -45,5 +49,9 @@ export const whatsappLink = (message = `Hello ${shop.name}, I would like to ask 
   `https://wa.me/${shop.phoneInternational}?text=${encodeURIComponent(message)}`
 
 export const telLink = `tel:+${shop.phoneInternational}`
+
+export const instagramLink = shop.instagramUrl
+
+export const instagramDmLink = `https://ig.me/m/${shop.instagramHandle}`
 
 export const mapQuery = [shop.address, shop.city].filter(Boolean).join(', ')

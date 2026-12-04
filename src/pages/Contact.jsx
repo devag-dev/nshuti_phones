@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { Phone, MessageCircle, MapPin, Send } from 'lucide-react'
 import PageHeader from '../components/PageHeader'
+import InstagramIcon from '../components/InstagramIcon'
 import Seo from '../components/Seo'
-import { shop, whatsappLink, telLink } from '../data/shop'
+import { shop, whatsappLink, telLink, instagramLink } from '../data/shop'
 
 export default function Contact() {
   const [name, setName] = useState('')
@@ -44,6 +45,18 @@ export default function Contact() {
             <span>
               <span className="block text-sm font-medium">Chat with us</span>
               <span className="text-xl">WhatsApp</span>
+            </span>
+          </a>
+          <a
+            href={instagramLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-3 rounded-2xl bg-gradient-to-r from-fuchsia-600 via-pink-600 to-orange-500 p-5 font-bold text-white"
+          >
+            <InstagramIcon className="h-6 w-6" />
+            <span>
+              <span className="block text-sm font-medium">See what is new in the shop</span>
+              <span className="text-xl">{shop.instagramHandle} on Instagram</span>
             </span>
           </a>
           <p className="flex gap-3 rounded-2xl bg-brand-50 p-5 text-slate-700">

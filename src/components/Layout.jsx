@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Menu, X, Phone, MapPin, Clock, MessageCircle, Zap, ShoppingCart, Trash2 } from 'lucide-react'
-import { shop, whatsappLink, telLink } from '../data/shop'
+import InstagramIcon from './InstagramIcon'
+import { shop, whatsappLink, telLink, instagramLink } from '../data/shop'
 
 const links = [
   { to: '/', label: 'Home' },
@@ -104,6 +105,15 @@ function Footer() {
             <li key={l.to}><Link to={l.to} className="hover:underline">{l.label}</Link></li>
           ))}
         </ul>
+        <a
+          href={instagramLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Follow ${shop.name} on Instagram as ${shop.instagramHandle}`}
+          className="mt-5 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-fuchsia-600 via-pink-600 to-orange-500 px-4 py-2 text-sm font-bold text-white transition hover:brightness-110"
+        >
+          <InstagramIcon className="h-4 w-4" /> {shop.instagramHandle}
+        </a>
       </div>
       <p className="border-t border-white/10 py-4 text-center text-xs text-brand-100/70">
         © {new Date().getFullYear()} {shop.name}. All rights reserved.
@@ -134,7 +144,7 @@ function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
-      className="fixed bottom-4 right-4 z-50 inline-flex items-center gap-2 rounded-full bg-emerald-500 px-4 py-3 font-bold text-white shadow-lg hover:bg-emerald-600"
+      className="whatsapp-ring fixed bottom-4 right-4 z-50 inline-flex items-center gap-2 rounded-full bg-emerald-500 px-4 py-3 font-bold text-white shadow-lg hover:bg-emerald-600"
     >
       <MessageCircle className="h-5 w-5" aria-hidden="true" />
       <span className="hidden sm:inline">WhatsApp</span>
