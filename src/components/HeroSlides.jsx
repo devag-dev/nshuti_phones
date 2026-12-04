@@ -9,9 +9,9 @@ const slides = [
     tag: 'Just landed',
     title: 'iPhone 17 Pro is here',
     message:
-      'Silver, deep blue and cosmic orange — sealed box with warranty, ready to take home today.',
+      'Silver and white — sealed box with warranty, ready to take home today.',
     image: '/images/iphone-17-pro-colors.jpg',
-    alt: 'iPhone 17 Pro in silver, deep blue and cosmic orange',
+    alt: 'iPhone 17 Pro in silver and white',
     to: '/products?category=phones',
     cta: 'See the iPhone 17 Pro',
     chips: ['Sealed box', 'Warranty included', '256GB – 1TB'],

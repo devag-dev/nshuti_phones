@@ -49,7 +49,7 @@ export default function Home() {
             <div className="absolute inset-5 rounded-[2.5rem] bg-blue-300/40 blur-2xl" />
             <div className="relative overflow-hidden rounded-[2rem] border border-white/80 bg-white p-3 shadow-2xl shadow-blue-900/15">
               <div className="overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-white via-blue-50 to-sky-100">
-                <img src="/images/iphone-17-pro-colors.jpg" alt="iPhone 17 Pro in silver, deep blue and cosmic orange at Nshuti Tech Hub" className="aspect-[5/4] w-full rounded-[1.5rem] object-cover object-center" />
+                <img src="/images/iphone-17-pro-colors.jpg" alt="iPhone 17 Pro in silver and white at Nshuti Tech Hub" className="aspect-[5/4] w-full rounded-[1.5rem] object-cover object-center" />
               </div>
               <div className="grid grid-cols-2 gap-3 p-3">
                 <div className="rounded-2xl border border-blue-100 bg-white p-4"><p className="text-xs font-bold uppercase tracking-wider text-brand-600">Explore</p><p className="mt-1 font-extrabold text-slate-900">Phones & tech</p></div>

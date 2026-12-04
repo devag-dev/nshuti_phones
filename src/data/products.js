@@ -20,7 +20,7 @@ export const products = [
     category: 'phones',
     brand: 'Apple',
     description: 'Titanium design, A17 Pro chip and a pro camera system.',
-    image: 'https://databases.cined.com/camera/product-images/190.jpg',
+    image: '/images/iphone-15-pro.jpg',
     featured: true,
     specs: ['6.1-inch Super Retina XDR OLED display', 'A17 Pro chip', '48MP main + 12MP ultra-wide + 12MP telephoto cameras', '128GB, 256GB, 512GB or 1TB storage']
   },
@@ -59,7 +59,7 @@ export const products = [
     category: 'laptops',
     brand: 'Various',
     description: 'For school, office work and everyday use.',
-    image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85',
+    image: '/images/laptop-windows-15.jpg',
     featured: true
   },
   {
@@ -68,7 +68,7 @@ export const products = [
     category: 'laptops',
     brand: 'Apple',
     description: 'Thin, light and quiet with all-day battery.',
-    image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=900&q=85'
+    image: '/images/macbook-air.jpg'
   },
   {
     id: 7,
@@ -210,7 +210,7 @@ export const products = [
     category: 'phones',
     brand: 'Apple',
     description: 'Apple iPhone 18 Pro smartphone.',
-    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/IPhone%2018%20Pro%20%2801%29.jpg'
+    image: '/images/iphone-18-pro.jpg'
   },
 
   // SONY XPERIA
@@ -256,7 +256,7 @@ export const products = [
     category: 'laptops',
     brand: 'Lenovo',
     description: 'Grade-A ThinkPads with the keyboard and build quality business users ask for.',
-    image: '/images/lenovo-thinkpad-laptops.jpg',
+    image: '/images/thinkpad-business.jpg',
     featured: true,
     newArrival: true,
     specs: [
